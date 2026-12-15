@@ -1,0 +1,1 @@
+{"nic": {"link_speed_mbps": 1000, "full_duplex": true, "mtu": 1500}, "tcp445_open": true, "ping": {"loss_pct": 0}, "smb_connections": [{"ServerName": "synthetic", "Dialect": "3.1.1"}]}

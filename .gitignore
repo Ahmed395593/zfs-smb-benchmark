@@ -1,0 +1,71 @@
+# ---- Benchmark evidence and results (site-specific, may contain lab details) ----
+evidence/
+live_evidence*/
+runs/
+results/
+*.xlsx
+
+# Keep the labelled SIMULATED example (it is part of the skill)
+!examples/
+!examples/simulated/
+!examples/simulated/**
+
+# ---- Local configs (may hold addresses, share paths, credentials) ----
+config/*.local.json
+config/*_local.json
+config/local/
+config.json
+config_smoke.json
+*.local.json
+
+# ---- Credentials and secrets ----
+*.pw
+*.pass
+*.password
+*.key
+*.pem
+*.ppk
+id_rsa*
+id_ed25519*
+askpass*
+smbpw*
+.env
+.env.*
+secrets/
+
+# ---- Benchmark data files and raw tool output ----
+qs_bench*.dat
+*.dat
+.qs_zfs_smb_bench_marker
+raw/
+telemetry/
+
+# ---- Logs ----
+*.log
+logs/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.coverage
+htmlcov/
+
+# ---- Build / packaging ----
+*.zip
+dist/
+build/
+
+# ---- Editor / OS ----
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini

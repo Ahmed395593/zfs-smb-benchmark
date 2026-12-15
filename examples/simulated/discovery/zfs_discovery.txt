@@ -1,0 +1,93 @@
+
+### meta
+collected_utc=2026-01-01T00:00:00Z
+user=SYNTHETIC
+### identity
+$ hostname
+SIMULATED-ZFS
+$ uname -a
+Linux SIMULATED-ZFS 0.0.0-synthetic #1 SMP x86_64 GNU/Linux
+$ cat /etc/os-release
+PRETTY_NAME="Synthetic Linux 0"
+### hardware
+dmi.sys_vendor=SYNTHETIC-VENDOR
+dmi.product_name=SYNTHETIC-SERVER
+dmi.product_version=NOT COLLECTED
+dmi.bios_version=NOT COLLECTED
+$ lscpu
+CPU(s):                          8
+Model name:                      Synthetic CPU @ 0.0GHz
+Thread(s) per core:              2
+Core(s) per socket:              4
+Socket(s):                       1
+$ grep -E "MemTotal|MemAvailable" /proc/meminfo
+MemTotal:       16777216 kB
+MemAvailable:   15728640 kB
+### block_devices
+$ lsblk -d -o NAME,MODEL,SIZE,ROTA,TRAN,TYPE,REV
+NAME MODEL            SIZE ROTA TRAN TYPE REV
+sda  SYNTH-DISK-1TB   931G    1 sata disk 0001
+$ smartctl -i /dev/sda
+Device Model:     SYNTH-DISK-1TB
+Firmware Version: 0001
+User Capacity:    1,000,204,886,016 bytes [1.00 TB]
+### zfs_version
+$ zfs version
+zfs-2.2.0-synthetic
+zfs-kmod-2.2.0-synthetic
+### zpool_status
+$ zpool status -v
+  pool: tank
+ state: ONLINE
+config:
+
+	NAME        STATE     READ WRITE CKSUM
+	tank        ONLINE       0     0     0
+	  sda       ONLINE       0     0     0
+
+errors: No known data errors
+### zpool_get
+$ zpool get -H all tank
+tank	ashift	12	local
+tank	size	928G	-
+tank	free	900G	-
+tank	health	ONLINE	-
+### zfs_get
+$ zfs get -H -o property,value all tank/bench
+recordsize	128K
+compression	lz4
+dedup	off
+atime	off
+sync	standard
+primarycache	all
+### arcstats
+$ cat /proc/spl/kstat/zfs/arcstats
+13 1 0x01 123 33456 1 2
+name                            type data
+hits                            4    1000000
+misses                          4    50000
+size                            4    2147483648
+c                               4    4294967296
+c_max                           4    8589934592
+### network
+$ ip -o addr show
+nic=eth0
+$ ethtool eth0
+Settings for eth0:
+	Speed: 1000Mb/s
+	Duplex: Full
+	Link detected: yes
+$ ethtool -i eth0
+driver: synth
+version: 1.0
+firmware-version: NOT COLLECTED
+mtu=1500
+stat.rx_errors=0
+stat.tx_errors=0
+### smb
+$ smbd -V
+Version 4.0.0-synthetic
+### baseline
+$ cat /proc/loadavg
+0.05 0.03 0.01 1/200 1234
+### end

@@ -1,0 +1,30 @@
+; Scenario 50/50: random read/write mix, 50% reads. Executed FROM THE WINDOWS CLIENT against the SMB share.
+; Variables (${...}) are supplied by benchmark_runner.py via environment; run 'benchmark_runner.py plan' to see them.
+; Only rwmixread differs between the two scenarios - do not edit one file without the other.
+[global]
+ioengine=${IOENGINE}
+thread=1
+direct=${DIRECT}
+directory=${BENCH_DIR}
+filename_format=qs_bench.$jobnum.dat
+rw=randrw
+rwmixread=50
+bs=${BS}
+iodepth=${IODEPTH}
+numjobs=${NUMJOBS}
+size=${SIZE}
+time_based=1
+runtime=${RUNTIME}
+ramp_time=${RAMP}
+group_reporting=1
+randseed=${RANDSEED}
+norandommap=1
+; incompressible, non-dedupable write data so ZFS compression/dedup cannot flatter results
+refill_buffers=1
+buffer_compress_percentage=0
+; latency reporting: total latency + completion latency percentiles
+lat_percentiles=1
+clat_percentiles=1
+percentile_list=50:90:95:99:99.9
+
+[qs_50_50]

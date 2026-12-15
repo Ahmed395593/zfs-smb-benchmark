@@ -1,0 +1,165 @@
+{
+  "overall": "PASS WITH WARNINGS",
+  "checks": [
+    {
+      "id": 1,
+      "check": "Client and server identity",
+      "status": "PASS",
+      "detail": "client=SIMULATED-LAPTOP; server=SIMULATED-ZFS"
+    },
+    {
+      "id": 2,
+      "check": "Single physical data disk, no RAID/mirror",
+      "status": "PASS",
+      "detail": "pool tank: exactly one data vdev sda, no mirror/raidz/log/cache/special. Confirm the vdev maps to ONE physical disk (not a hardware-RAID LUN) - see disk model below."
+    },
+    {
+      "id": 3,
+      "check": "ZFS pool health",
+      "status": "PASS",
+      "detail": "state=ONLINE; errors=No known data errors"
+    },
+    {
+      "id": 4,
+      "check": "Pool/dataset configuration captured",
+      "status": "PASS",
+      "detail": "ashift=12; recordsize=128K; compression=lz4; dedup=off; sync=standard; atime=off; missing=[]"
+    },
+    {
+      "id": 5,
+      "check": "SMB connectivity and dialect",
+      "status": "PASS",
+      "detail": "dialect=3.1.1; tcp445=True; required>=3.0"
+    },
+    {
+      "id": 6,
+      "check": "Negotiated 1000 Mb/s link",
+      "status": "PASS",
+      "detail": "client=1000 Mb/s; server=1000 Mb/s; duplex client_full=True, server=Full"
+    },
+    {
+      "id": 7,
+      "check": "Free capacity for test files",
+      "status": "NOT VERIFIED",
+      "detail": "share path not reachable from this host or not supplied"
+    },
+    {
+      "id": 8,
+      "check": "Client/server baseline (load, NIC errors, loss)",
+      "status": "PASS",
+      "detail": "server load1=0.05"
+    },
+    {
+      "id": 9,
+      "check": "Infrastructure-owner authorization",
+      "status": "PASS",
+      "detail": "authorized_by=SYNTHETIC-EXAMPLE; ref="
+    },
+    {
+      "id": 10,
+      "check": "Dedicated, non-production benchmark location",
+      "status": "PASS",
+      "detail": "subdir=qs_bench; runner refuses any existing directory lacking its marker file"
+    },
+    {
+      "id": 11,
+      "check": "Working set vs ZFS ARC",
+      "status": "WARN",
+      "detail": "ARC max=8.0 GiB; server RAM=16.0 GiB; client RAM=16 GiB; working set=1 GiB. Working set < 2.0x ARC max: reads may be served from ARC; results are application-visible SMB performance, NOT physical-disk performance."
+    },
+    {
+      "id": 12,
+      "check": "Physical disk identity",
+      "status": "PASS",
+      "detail": "model=SYNTH-DISK-1TB; firmware=0001; lsblk=['sda  SYNTH-DISK-1TB   931G    1 sata disk 0001']"
+    }
+  ],
+  "server_profile": {
+    "hostname": "SIMULATED-ZFS",
+    "kernel": "Linux SIMULATED-ZFS 0.0.0-synthetic #1 SMP x86_64 GNU/Linux",
+    "os": "Synthetic Linux 0",
+    "manufacturer": "SYNTHETIC-VENDOR",
+    "model": "SYNTHETIC-SERVER",
+    "cpu_model": "Synthetic CPU @ 0.0GHz",
+    "cpu_threads": 8,
+    "cpu_cores_per_socket": "4",
+    "cpu_sockets": "1",
+    "ram_total_gib": 16.0,
+    "ram_available_gib": 15.0,
+    "disks_seen": [
+      "sda  SYNTH-DISK-1TB   931G    1 sata disk 0001"
+    ],
+    "disk_smart": {
+      "model": "SYNTH-DISK-1TB",
+      "firmware": "0001",
+      "capacity": "1,000,204,886,016 bytes [1.00 TB]"
+    },
+    "zfs_version": "2.2.0-synthetic",
+    "zpool": {
+      "pool": "tank",
+      "state": "ONLINE",
+      "vdev_groups": [],
+      "leaf_disks": [
+        "sda"
+      ],
+      "special_vdevs": [],
+      "errors": "No known data errors"
+    },
+    "pool_props": {
+      "ashift": "12",
+      "size": "928G",
+      "free": "900G",
+      "capacity": "NOT COLLECTED",
+      "health": "ONLINE",
+      "autotrim": "NOT COLLECTED",
+      "fragmentation": "NOT COLLECTED"
+    },
+    "dataset": "tank/bench",
+    "dataset_props": {
+      "recordsize": "128K",
+      "compression": "lz4",
+      "dedup": "off",
+      "atime": "off",
+      "sync": "standard",
+      "primarycache": "all",
+      "secondarycache": "NOT COLLECTED",
+      "logbias": "NOT COLLECTED",
+      "mountpoint": "NOT COLLECTED",
+      "available": "NOT COLLECTED",
+      "quota": "NOT COLLECTED"
+    },
+    "arc": {
+      "size_bytes": 2147483648,
+      "c_max_bytes": 8589934592,
+      "c_bytes": 4294967296,
+      "hits": 1000000,
+      "misses": 50000
+    },
+    "nic": {
+      "name": "eth0",
+      "mtu": 1500,
+      "stat_rx_errors": "0",
+      "stat_tx_errors": "0",
+      "stat_rx_dropped": "NOT COLLECTED",
+      "stat_tx_dropped": "NOT COLLECTED",
+      "speed": "1000Mb/s",
+      "speed_mbps": 1000,
+      "duplex": "Full",
+      "link_detected": "yes",
+      "driver": "synth",
+      "driver_version": "1.0",
+      "firmware": "NOT COLLECTED"
+    },
+    "smb": {
+      "samba_version": "4.0.0-synthetic",
+      "protocols_in_use_seen": "NOT COLLECTED",
+      "collected": true
+    },
+    "load1": 0.05
+  },
+  "inputs": [
+    "examples\\simulated\\discovery\\zfs_discovery.txt",
+    "examples\\simulated\\discovery\\windows_discovery.json",
+    "examples\\simulated\\discovery\\network_validation.json"
+  ]
+}

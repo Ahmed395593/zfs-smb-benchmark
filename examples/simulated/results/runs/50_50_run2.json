@@ -1,0 +1,33 @@
+{
+  "scenario": "50_50",
+  "scenario_label": "50/50 read/write",
+  "nominal_read_pct": 50,
+  "repetition": 2,
+  "command": "INGESTED (not executed by this tool)",
+  "warnings": [],
+  "exit_code": null,
+  "status": "OK",
+  "raw_file": "examples\\simulated\\raw_input\\50_50_run2.json",
+  "tool": "fio",
+  "fio_version": "fio-SYNTHETIC",
+  "read": {
+    "ios": 186583,
+    "iops": 1554.8605330660548,
+    "bw_bytes_s": 6368708.7434385605,
+    "lat_avg_ms": 2.0409139747087566,
+    "lat_p50_ms": 1.836822577237881,
+    "lat_p95_ms": 4.081827949417513,
+    "lat_p99_ms": 7.143198911480648
+  },
+  "write": {
+    "ios": 186583,
+    "iops": 1554.8605330660548,
+    "bw_bytes_s": 6368708.7434385605,
+    "lat_avg_ms": 3.4018207979551427,
+    "lat_p50_ms": 3.0616387181596285,
+    "lat_p95_ms": 6.803641595910285,
+    "lat_p99_ms": 11.906372792843
+  },
+  "runtime_s": 120.0,
+  "latency_source": "fio total latency (lat); percentiles from fio's own histogram (percentile_list), not recomputed"
+}

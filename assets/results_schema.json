@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "zfs-smb-benchmark results.json",
+  "type": "object",
+  "required": ["schema_version", "mode", "run_id", "scenarios", "qa_status", "qa_issues", "measurement_scope"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "mode": {"enum": ["REAL", "SIMULATED", "UNKNOWN"]},
+    "banner": {"type": ["string", "null"], "description": "Non-null (SIMULATED warning) when mode is SIMULATED"},
+    "run_id": {"type": "string"},
+    "tool": {"type": ["string", "null"]},
+    "tool_version": {"type": ["string", "null"]},
+    "qa_status": {"enum": ["PASS", "WARN", "FAIL"]},
+    "qa_issues": {"type": "array", "items": {"type": "object", "required": ["level", "message"],
+      "properties": {"level": {"enum": ["INFO", "WARN", "FAIL"]}, "message": {"type": "string"}}}},
+    "measurement_scope": {"type": "string"},
+    "scenarios": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["label", "nominal_read_pct", "runs", "summary"],
+        "properties": {
+          "label": {"type": "string"},
+          "nominal_read_pct": {"type": "number", "minimum": 0, "maximum": 100},
+          "runs": {"type": "array", "items": {"type": "object", "required": ["repetition", "status"],
+            "properties": {
+              "repetition": {"type": "integer", "minimum": 1},
+              "status": {"enum": ["OK", "FAILED"]},
+              "metrics": {"type": "object", "description": "read_iops, write_iops, agg_iops, *_lat_{avg,p50,p95,p99}_ms (null if tool did not report), *_mb_s (decimal), *_mib_s",
+                          "additionalProperties": {"type": ["number", "null"]}}}}},
+          "summary": {"type": "object", "additionalProperties": {"type": ["object", "null"],
+            "properties": {"n": {"type": "integer"}, "mean": {"type": "number"}, "median": {"type": "number"}, "min": {"type": "number"},
+                           "max": {"type": "number"}, "stdev": {"type": ["number", "null"]}, "cv_pct": {"type": ["number", "null"]}}}}
+        }
+      }
+    },
+    "telemetry": {"type": "object"},
+    "preflight": {"type": ["object", "null"]}
+  },
+  "allOf": [{"if": {"properties": {"mode": {"const": "SIMULATED"}}}, "then": {"properties": {"banner": {"type": "string", "minLength": 1}}, "required": ["banner"]}}]
+}

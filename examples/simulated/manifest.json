@@ -1,0 +1,36 @@
+{
+  "mode": "SIMULATED",
+  "run_id": "simulated",
+  "tool": "fio",
+  "created": "2026-12-13T10:03:51.092260+02:00",
+  "workload": {
+    "tool": "fio",
+    "ioengine": "windowsaio",
+    "block_size": "4k",
+    "queue_depth": 8,
+    "numjobs": 4,
+    "runtime_s": 120,
+    "ramp_s": 15,
+    "working_set_gib": 1,
+    "repetitions": 3,
+    "direct": 1,
+    "randseed": 12345,
+    "scenarios": {
+      "80_20": {
+        "label": "80/20 read/write",
+        "read_pct": 80,
+        "jobfile": "benchmark_80_20.fio"
+      },
+      "50_50": {
+        "label": "50/50 read/write",
+        "read_pct": 50,
+        "jobfile": "benchmark_50_50.fio"
+      }
+    },
+    "diskspd_cache_flag": "-Sr",
+    "fio_path": "fio",
+    "diskspd_path": "diskspd"
+  },
+  "source": "examples\\simulated\\raw_input",
+  "runs": 6
+}

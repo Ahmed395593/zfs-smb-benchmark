@@ -1,0 +1,55 @@
+{
+  "_comment": "Edit before use. Every field below is read by the scripts. authorization.confirmed MUST be set true by the infrastructure owner's delegate before any file is written to the share.",
+  "authorization": {
+    "confirmed": false,
+    "authorized_by": "",
+    "reference": "",
+    "benchmark_location_is_dedicated_and_disposable": false
+  },
+  "target": {
+    "base_path": "",
+    "subdir": "qs_bench",
+    "server_address": "",
+    "server_ssh": "",
+    "zfs_pool": "",
+    "zfs_dataset": "",
+    "server_nic": ""
+  },
+  "workload": {
+    "tool": "fio",
+    "ioengine": "windowsaio",
+    "block_size": "4k",
+    "queue_depth": 8,
+    "numjobs": 4,
+    "runtime_s": 120,
+    "ramp_s": 15,
+    "working_set_gib": 16,
+    "repetitions": 3,
+    "direct": 1,
+    "randseed": 12345,
+    "scenarios": {
+      "80_20": {"label": "80/20 read/write", "read_pct": 80, "jobfile": "benchmark_80_20.fio"},
+      "50_50": {"label": "50/50 read/write", "read_pct": 50, "jobfile": "benchmark_50_50.fio"}
+    },
+    "diskspd_cache_flag": "-Sr",
+    "fio_path": "fio",
+    "diskspd_path": "diskspd"
+  },
+  "safety": {
+    "max_free_fraction": 0.25,
+    "min_free_reserve_gib": 20,
+    "ratio_tolerance_pct": 3.0,
+    "cv_warn_pct": 10.0,
+    "cache_margin_factor": 2.0
+  },
+  "expected": {
+    "link_speed_mbps": 1000,
+    "min_smb_dialect": "3.0"
+  },
+  "telemetry": {
+    "enabled": true,
+    "interval_s": 1,
+    "client": true,
+    "server_via_ssh": false
+  }
+}
