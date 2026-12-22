@@ -2,7 +2,7 @@
 
 Benchmarks a physical single-disk ZFS server shared over SMB/CIFS to a physical Windows laptop on 1 Gbps Ethernet:
 80/20 and 50/50 random read/write, with discovery, pre-flight gates, orchestration, telemetry, statistics, QA, Excel sheet,
-technical report and bid response. Entry point for Claude: [SKILL.md](SKILL.md). Install/usage: [references/installation.md](references/installation.md).
+technical report and bid response. Entry point for Claude: [SKILL.md](SKILL.md). Setup guide: [SETUP.md](SETUP.md). Install notes: [references/installation.md](references/installation.md).
 
 ```
 Physical Windows Laptop -> 1 Gbps Ethernet -> ZFS Server -> Single Physical Disk
@@ -11,6 +11,7 @@ Physical Windows Laptop -> 1 Gbps Ethernet -> ZFS Server -> Single Physical Disk
 ## Layout
 | Path | Purpose |
 |---|---|
+| `SETUP.md` | Step-by-step setup: prerequisites, target preparation (what to ask IT), config, first run, cleanup |
 | `SKILL.md` | Skill definition + workflow (Agent Skills spec: name, description, compatibility, metadata) |
 | `scripts/windows_discovery.ps1`, `network_validation.ps1`, `zfs_discovery.sh` | Read-only discovery / network validation |
 | `scripts/discovery_parser.py`, `preflight.py` | Parse discovery text; PASS/FAIL/WARN/NOT VERIFIED gate |
